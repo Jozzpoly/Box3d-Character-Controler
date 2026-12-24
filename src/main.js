@@ -213,7 +213,10 @@ async function main() {
     debugLabels.transport.textContent = 'support transport';
     secondaryControlsEl.insertAdjacentHTML('beforeend', ' · <strong>C</strong> mark slide · <strong>X</strong> export captures');
   } else if (EMBODIMENT_MODE === 'current') {
-    phaseEl.textContent = 'CURRENT · DONOR V1 · A‴';
+    // the default page is what a guest of Jaskinia opens: it says what to do here. Which specimen this is stands in the telemetry (H), for the lab
+    phaseEl.textContent = 'PLAC PEŁEN BRYŁ';
+    document.querySelector('#d-version').textContent = 'donor v1 · A‴';
+    document.querySelector('#d-version-row').hidden = false;
     debugLabels.external.textContent = 'non-contact external';
     debugLabels.impulse.textContent = 'causal contact impulse';
     debugLabels.transport.textContent = 'support transport';
@@ -246,9 +249,7 @@ async function main() {
   } else if (CAPTURE_MODE) {
     baseStatus = `History only · A′ capture · ${counts.dynamicCount} dynamic bodies`;
   } else if (EMBODIMENT_MODE === 'current') {
-    baseStatus = playerInput.touchEnabled
-      ? `Ready · current donor v1 / A‴ · touch controls active · ${counts.dynamicCount} dynamic bodies`
-      : `Ready · current donor v1 / A‴ · Owner-qualified feel · ${counts.dynamicCount} dynamic bodies`;
+    baseStatus = `Brył, które da się popchnąć: ${counts.dynamicCount}`;
   } else if (EMBODIMENT_MODE === 'previous') {
     baseStatus = `Previous reference · frozen donor v0 / A″ · ${counts.dynamicCount} dynamic bodies`;
   } else if (EMBODIMENT_MODE === 'momentum') {
