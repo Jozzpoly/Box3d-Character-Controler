@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="pl">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -8,13 +8,14 @@
   </head>
   <body>
     <canvas id="app"></canvas>
-    <section id="hud" aria-label="controls">
-      <div class="eyebrow" id="phase">EMBODIED PLAYER · LOADING</div>
-      <div class="controls"><strong>WASD</strong> move · <strong>Space</strong> jump · <strong>Shift</strong> sprint · <strong>Drag</strong> camera · <strong>Wheel</strong> zoom</div>
-      <div class="secondary"><strong>R</strong> reset · <strong>H</strong> telemetry</div>
-      <div id="status">Loading…</div>
+    <section id="hud" aria-label="Sterowanie">
+      <div class="eyebrow" id="phase">PLAC PEŁEN BRYŁ</div>
+      <div class="controls"><strong>WASD</strong> chodzi · <strong>Spacja</strong> skacze · <strong>Shift</strong> biegnie · <strong>przeciągnij</strong>, by się rozejrzeć · <strong>kółko</strong> przybliża</div>
+      <div class="secondary"><strong>R</strong> od nowa · <strong>H</strong> pomiary</div>
+      <div id="status">Wczytuję…</div>
     </section>
     <section id="debug" hidden aria-label="debug telemetry">
+      <div id="d-version-row" hidden><span>version</span><strong id="d-version">—</strong></div>
       <div><span>speed</span><strong id="d-speed">—</strong></div>
       <div><span id="l-external">external</span><strong id="d-external">—</strong></div>
       <div><span>vertical</span><strong id="d-vertical">—</strong></div>
@@ -26,15 +27,15 @@
       <div><span>constraint solve Δ</span><strong id="d-constraint-solve">—</strong></div>
     </section>
 
-    <section id="touch-controls" hidden aria-label="Touch game controls">
-      <div id="touch-move-pad" class="touch-move-pad" aria-label="Move joystick">
+    <section id="touch-controls" hidden aria-label="Sterowanie palcem">
+      <div id="touch-move-pad" class="touch-move-pad" aria-label="Gałka ruchu">
         <div class="touch-move-ring" aria-hidden="true"></div>
         <div id="touch-move-knob" class="touch-move-knob" aria-hidden="true"></div>
       </div>
       <div class="touch-actions">
-        <button id="touch-reset" class="touch-button touch-reset" type="button" aria-label="Reset world">RESET</button>
-        <button id="touch-sprint" class="touch-button touch-sprint" type="button" aria-pressed="false">SPRINT</button>
-        <button id="touch-jump" class="touch-button touch-jump" type="button" aria-pressed="false">JUMP</button>
+        <button id="touch-reset" class="touch-button touch-reset" type="button" aria-label="Od nowa">OD NOWA</button>
+        <button id="touch-sprint" class="touch-button touch-sprint" type="button" aria-pressed="false">BIEG</button>
+        <button id="touch-jump" class="touch-button touch-jump" type="button" aria-pressed="false">SKOK</button>
       </div>
     </section>
 
