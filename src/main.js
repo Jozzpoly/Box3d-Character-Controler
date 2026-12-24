@@ -179,6 +179,24 @@ async function main() {
     if (EMBODIMENT_MODE === 'momentum') installVelocityOnlyContactMemoryProbe(character);
   }
 
+  // Jaskinia: liczby tego ciała stają się jej suwakami, krokami i linkiem (umowa okna, „Gra, która już jest”). Zmiana działa od razu, bo ciało czyta je w każdym kroku.
+  // Poza jej oknem nic się nie wczytuje.
+  if (EMBODIMENT_MODE === 'current' && window.parent !== window) {
+    import(/* @vite-ignore */ 'https://jaskinia.jozzpoly.workers.dev/jaskinia/jk.js').then(() => window.jk.podepnij(() => character, {
+      nazwa: 'Postać', format: 'postac/1',
+      opis: {
+        maxSpeed: { nazwa: 'Chód', od: 0, do: 40, jedn: 'm/s' }, sprintMultiplier: { nazwa: 'Sprint: ile razy szybciej', od: 1, do: 6 },
+        jumpSpeed: { nazwa: 'Skok', od: 0, do: 40, jedn: 'm/s' }, gravity: { nazwa: 'Grawitacja', od: 0, do: 60, jedn: 'm/s²' },
+        fallGravityMultiplier: { nazwa: 'Jak szybko spada', od: 0.1, do: 5 }, jumpReleaseGravityMultiplier: { nazwa: 'Krótkie naciśnięcie, krótki skok', od: 0.1, do: 6 },
+        groundAcceleration: { nazwa: 'Rozpęd na ziemi', od: 0, do: 200, jedn: 'm/s²' }, groundDeceleration: { nazwa: 'Hamowanie na ziemi', od: 0, do: 200, jedn: 'm/s²' },
+        airAcceleration: { nazwa: 'Sterowanie w powietrzu', od: 0, do: 100, jedn: 'm/s²' }, airDeceleration: { nazwa: 'Hamowanie w powietrzu', od: 0, do: 100, jedn: 'm/s²' },
+        coyoteTime: { nazwa: 'Skok chwilę po zejściu z krawędzi', od: 0, do: 1, jedn: 's' }, jumpBufferTime: { nazwa: 'Skok wciśnięty chwilę za wcześnie', od: 0, do: 1, jedn: 's' },
+        externalGroundDrag: { nazwa: 'Opór na ziemi po popchnięciu', od: 0, do: 30 }, externalAirDrag: { nazwa: 'Opór w powietrzu po popchnięciu', od: 0, do: 10 },
+        supportNormalMinY: { nazwa: 'Jak strome zbocze jeszcze trzyma', od: 0, do: 1 }, virtualMass: { nazwa: 'Masa przy popychaniu', od: 1, do: 2000, jedn: 'kg' },
+      },
+    }), () => {});
+  }
+
   const worldView = createWorldRenderer(b3, playground.world, {
     appearance: playground.appearance,
     hiddenBody: character.body ?? null,
